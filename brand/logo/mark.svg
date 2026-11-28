@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+<title id="t">E2EESA mark: two endpoints joined inside specification brackets</title>
+<style>.ink{fill:#161B26}.mut{fill:#4B5875}.pri{fill:#1F2F5C}.pris{stroke:#1F2F5C}.acc{stroke:#A8791E}.accf{fill:#A8791E}
+@media (prefers-color-scheme:dark){.ink{fill:#ECE8DD}.mut{fill:#A9AFBF}.pri{fill:#A9B8E8}.pris{stroke:#A9B8E8}.acc{stroke:#D9AE55}.accf{fill:#D9AE55}}</style>
+<g fill="none" stroke-width="8" stroke-linejoin="miter" stroke-linecap="butt"><path class="pris" d="M19 12H8V52H19"/><path class="pris" d="M45 12H56V52H45"/></g>
+<path class="acc" d="M23 32H41" stroke-width="4" fill="none"/>
+<circle class="pri" cx="22.5" cy="32" r="7.5"/><circle class="pri" cx="41.5" cy="32" r="7.5"/>
+</svg>
