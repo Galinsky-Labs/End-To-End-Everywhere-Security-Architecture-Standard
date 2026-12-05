@@ -84,6 +84,25 @@ def source_basis(root: Path) -> dict[str, str]:
     }
 
 
+def requirement_id_collisions(requirements: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Report extracted requirements whose content-derived IDs collide.
+
+    Requirement IDs hash only document path and normalized paragraph text, so
+    identical normative paragraphs in one document (for example a repeated
+    "Evidence MUST identify:" lead-in) share one ID. A single analysis record
+    then silently stands for several distinct normative contexts, and the
+    projected denominator overstates the number of analysable requirements.
+    """
+    occurrences: dict[str, list[dict[str, Any]]] = {}
+    for req in requirements:
+        occurrences.setdefault(req["requirement_id"], []).append(req)
+    return [
+        {"requirement_id": rid, "document_path": reqs[0]["document_path"],
+         "occurrences": len(reqs)}
+        for rid, reqs in sorted(occurrences.items()) if len(reqs) > 1
+    ]
+
+
 def check_analyses(
     doc: dict[str, Any], requirements: list[dict[str, Any]],
     threats: set[str], properties: set[str], standards: set[str],
@@ -94,9 +113,12 @@ def check_analyses(
 ) -> dict[str, Any]:
     """Validate overlays and compute separate, defensible coverage denominators."""
     errors: list[str] = []
+    collisions = requirement_id_collisions(requirements)
+    distinct = len({r["requirement_id"] for r in requirements})
     if not isinstance(doc, dict) or set(doc) != {"schema_version", "analysis_version", "records"}:
         return {"errors": ["invalid analysis registry shape"], "total": len(requirements),
-                "projected": len(requirements), "authored": 0, "review_recorded": 0,
+                "projected": len(requirements), "distinct_requirement_ids": distinct,
+                "requirement_id_collisions": collisions, "authored": 0, "review_recorded": 0,
                 "independently_authenticated_reviewed": 0}
     if doc["schema_version"] != "0.1" or doc["analysis_version"] != "0.1.0":
         errors.append("unsupported requirement-analysis registry version")
@@ -220,6 +242,10 @@ def check_analyses(
         "errors": sorted(set(errors)),
         "total": len(requirements),
         "projected": len(requirements),
+        # Analysable denominator: colliding paragraphs cannot be analysed
+        # separately until the source text is disambiguated.
+        "distinct_requirement_ids": distinct,
+        "requirement_id_collisions": collisions,
         "authored": valid_authored,
         "review_recorded": review_recorded,
         "independently_authenticated_reviewed": independently_reviewed,
