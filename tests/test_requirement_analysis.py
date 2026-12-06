@@ -136,8 +136,22 @@ class RequirementAnalysisTests(unittest.TestCase):
         self.assertEqual(r["errors"], [])
         self.assertGreater(r["total"], 0)
         self.assertGreater(r["authored"], 0)
-        self.assertLess(r["authored"], r["total"])
+        self.assertLessEqual(r["authored"], r["distinct_requirement_ids"])
+        self.assertEqual(r["total"] - r["distinct_requirement_ids"],
+                         sum(c["occurrences"] - 1 for c in r["requirement_id_collisions"]))
         self.assertEqual(r["independently_authenticated_reviewed"], 0)
+
+    def test_identical_paragraphs_are_reported_as_id_collisions(self):
+        reqs = self.reqs + [dict(self.reqs[0])]
+        result = a.check_analyses(self.doc, reqs, {"TM-NET-ACTIVE"}, {"SP-INTEGRITY"},
+                                  set(), self.basis)
+        self.assertEqual(result["total"], 3)
+        self.assertEqual(result["distinct_requirement_ids"], 2)
+        self.assertEqual(result["requirement_id_collisions"], [
+            {"requirement_id": R1, "document_path": "spec/example.md", "occurrences": 2}])
+        self.assertEqual(self.inspect()["requirement_id_collisions"], [])
+        shape = a.check_analyses({}, reqs, set(), set(), set(), self.basis)
+        self.assertEqual(shape["distinct_requirement_ids"], 2)
 
 
 if __name__ == "__main__":

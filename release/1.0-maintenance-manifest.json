@@ -3183,8 +3183,8 @@
     },
     {
       "path": "scripts/requirement_analysis.py",
-      "size": 11437,
-      "git_blob_sha": "1b3c3e9698d03bfeb876d8d2da55cc305fab308d"
+      "size": 12790,
+      "git_blob_sha": "7823d6d8b0b8ef6969bf644ecaf273e33f378055"
     },
     {
       "path": "scripts/research_profile_registry.py",
@@ -3863,8 +3863,8 @@
     },
     {
       "path": "tests/test_requirement_analysis.py",
-      "size": 7084,
-      "git_blob_sha": "9cd6e9ec01b2c37817ebbea1a36c5372a08ab938"
+      "size": 8006,
+      "git_blob_sha": "d50947a25d0a73b1ec539174ec8f062d6df9b6ab"
     },
     {
       "path": "tests/test_research_profile_registry.py",
@@ -3992,5 +3992,5 @@
       "git_blob_sha": "6d83ea02d7cfb5a1c9f67e7a94f4b80df3f256f4"
     }
   ],
-  "tree_digest": "sha256:4136900da8e32d60e506d8fc448dba8dfa43bcb0eba5211ab1ab0eea1565b90b"
+  "tree_digest": "sha256:1780563298f9239cbc175a73374ab9a13ccb9b11b4f54d352f6be360ab50a7d5"
 }
